@@ -35,8 +35,10 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-head)
 #tabTit{font-size:.9rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:600px){#tabTit{display:none}}
 .novaver{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav) + 12px + env(safe-area-inset-bottom,0px));z-index:5000;width:max-content;max-width:calc(100% - 32px);background:var(--brand);color:#fff;padding:10px 12px 10px 16px;border-radius:12px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(0,0,0,.3);font:600 .92rem var(--f-head)}.novaver button{font:700 .9rem var(--f-head);color:var(--brand);background:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}
-.appnav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);z-index:3000;background:var(--sheet);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.appnav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--nav) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);z-index:3000;background:var(--sheet);border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
 @media (max-width:374px){.appnav a{font-size:.64rem;letter-spacing:-.01em}}
+.appnav .lbs{display:none}
+@media (max-width:430px){.appnav a{font-size:.62rem;letter-spacing:-.02em}.appnav .ico{width:36px;height:36px}.appnav .lbl{display:none}.appnav .lbs{display:inline}}
 .appnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--mut);text-decoration:none;font:600 .72rem var(--f-head);-webkit-tap-highlight-color:transparent}
 .appnav .ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:background .15s,color .15s}
 .appnav a:hover .ico{background:var(--paper)}
@@ -45,7 +47,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-head)
 .appnav a[aria-current="page"] .ico{background:var(--brand);color:#fff}
 body{padding:var(--hdr) 0 calc(var(--nav) + env(safe-area-inset-bottom,0px))}
 .tab.wrap,#tab-mapa,#tab-reservatorio{display:none}
-body[data-tab="rega"] #tab-rega,body[data-tab="plano"] #tab-plano,body[data-tab="material"] #tab-material,body[data-tab="mais"] #tab-mais{display:flex}
+body[data-tab="rega"] #tab-rega,body[data-tab="plano"] #tab-plano,body[data-tab="material"] #tab-material,body[data-tab="mais"] #tab-mais,body[data-tab="chuva"] #tab-chuva{display:flex}
 body[data-tab="mapa"] #tab-mapa,body[data-tab="reservatorio"] #tab-reservatorio{display:block}
 body[data-tab="mapa"],body[data-tab="reservatorio"]{overflow:hidden}
 #tab-mapa,#tab-reservatorio{position:fixed;top:var(--hdr);left:var(--rail);right:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px))}
@@ -144,7 +146,7 @@ textarea{width:100%;min-height:70px;font:.8rem var(--f-num);background:var(--pap
 #plBody th{text-transform:none;letter-spacing:0;white-space:normal;font-size:.8rem;line-height:1.2;min-width:58px}
 #plBody td{white-space:nowrap}
 #tAV td{vertical-align:top}
-.hero{font:700 clamp(2rem,9vw,3rem)/1.05 var(--f-head);margin:4px 0}.hero.sm{font-size:1.6rem}.etp{padding:10px 0;border-bottom:1px solid var(--rule)}.etp-h{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-bottom:6px}.etp-h a{color:var(--ink)}.etp .bar{background:var(--okbg)}:root{--cxR:#e8590c;--cxN:#1971c2}.cxg{width:100%;max-width:560px;display:block}.cxg text{font:500 10px var(--f-num);fill:var(--mut)}.cxg .g{stroke:var(--rule);stroke-width:1}.cxg .m{stroke:var(--mut);stroke-dasharray:3 3}.cxg .ms{fill:var(--mut);font-family:var(--f-head)}.cxg .ln{fill:none;stroke-width:2}.cxg circle{stroke:var(--sheet);stroke-width:1}.cxg .cz{fill:none;stroke:var(--ink);stroke-width:2}.cxg .hv{fill:transparent}.cxg .hv:hover{fill:var(--rule);opacity:.25}.cxl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;margin:6px 0}.cxl i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}.cxt td,.cxt th,.cxf td,.mot td,.mot th{padding:5px 6px 5px 0;vertical-align:top}.cxt td.n,.cxt th.n,.mot td.n,.mot th.n{text-align:right;white-space:nowrap}.cxt tr.bh td{font-weight:700;background:var(--paper);padding-top:10px}.cxt tr.tot td{font-weight:700;border-top:1.5px solid var(--rule)}.cxt small,.cxf small,.mot small{display:block;color:var(--mut)}.cxf td:first-child{width:60%}.cxf tr.bh td{font-weight:700;padding-top:12px}.cxf input[type=number]{width:80px}.contab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 10px}.contaerr{color:var(--bad);margin-top:0}.cxt td.n small{white-space:normal}.cxt td.n small.cxfl{min-width:7.5em}.cxfl a,#cxMsg a{color:var(--warn);font-weight:600}.big b small{font-size:.6em;color:var(--mut);font-weight:500}.cxav{display:block;margin-top:8px;padding:8px 10px;border-radius:8px}.cxf tr.cxfalta td,.cxf tr.cxconf td{background:var(--warnbg)}.cxf tr.cxfalta input,.cxf tr.cxconf input{border-color:var(--warn)}.mot{margin-top:10px;font-size:.92rem}.mot tr.tot td{font-weight:700;border-top:1.5px solid var(--rule)}.eqp td,.eqp th{padding:4px 6px 4px 0;text-align:left;vertical-align:middle}.eqp th{font-weight:600;font-size:.85rem;color:var(--mut)}.eqp input[type=number]{width:64px}.eqp small{display:block;color:var(--mut)}
+.hero{font:700 clamp(2rem,9vw,3rem)/1.05 var(--f-head);margin:4px 0}.hero.sm{font-size:1.6rem}.etp{padding:10px 0;border-bottom:1px solid var(--rule)}.etp-h{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-bottom:6px}.etp-h a{color:var(--ink)}.etp .bar{background:var(--okbg)}:root{--cxR:#e8590c;--cxN:#1971c2;--chv:#1971c2;--chvbg:#e7f1fb;--chvtx:#1864ab}@media (prefers-color-scheme:dark){:root{--chv:#74c0fc;--chvbg:#11283d;--chvtx:#a5d8ff}}.chvg circle.sel{stroke:var(--ink);stroke-width:2}.pill.chvp{background:var(--chvbg);color:var(--chvtx)}#chvTab tr.chvchoveu td{background:var(--chvbg)}.chvav{color:var(--bad)}.chvtoq{margin:4px 0 0}#chvMesSel{font:500 .95rem var(--f-head);padding:5px 6px;border:1.5px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}#chvMsg:empty{display:none}#chvMsg{line-height:1.5}#chvTab th.r{text-align:right}#chvTab th{white-space:normal;vertical-align:bottom}#chvKv{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 12px}#chvKv span:nth-child(even){overflow-wrap:anywhere}.cxg{width:100%;max-width:560px;display:block}.cxg text{font:500 10px var(--f-num);fill:var(--mut)}.cxg .g{stroke:var(--rule);stroke-width:1}.cxg .m{stroke:var(--mut);stroke-dasharray:3 3}.cxg .ms{fill:var(--mut);font-family:var(--f-head)}.cxg .ln{fill:none;stroke-width:2}.cxg circle{stroke:var(--sheet);stroke-width:1}.cxg .cz{fill:none;stroke:var(--ink);stroke-width:2}.cxg .hv{fill:transparent}.cxg .hv:hover{fill:var(--rule);opacity:.25}.cxl{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;margin:6px 0}.cxl i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}.cxt td,.cxt th,.cxf td,.mot td,.mot th{padding:5px 6px 5px 0;vertical-align:top}.cxt td.n,.cxt th.n,.mot td.n,.mot th.n{text-align:right;white-space:nowrap}.cxt tr.bh td{font-weight:700;background:var(--paper);padding-top:10px}.cxt tr.tot td{font-weight:700;border-top:1.5px solid var(--rule)}.cxt small,.cxf small,.mot small{display:block;color:var(--mut)}.cxf td:first-child{width:60%}.cxf tr.bh td{font-weight:700;padding-top:12px}.cxf input[type=number]{width:80px}.contab{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 10px}.contaerr{color:var(--bad);margin-top:0}.cxt td.n small{white-space:normal}.cxt td.n small.cxfl{min-width:7.5em}.cxfl a,#cxMsg a{color:var(--warn);font-weight:600}.big b small{font-size:.6em;color:var(--mut);font-weight:500}.cxav{display:block;margin-top:8px;padding:8px 10px;border-radius:8px}.cxf tr.cxfalta td,.cxf tr.cxconf td{background:var(--warnbg)}.cxf tr.cxfalta input,.cxf tr.cxconf input{border-color:var(--warn)}.mot{margin-top:10px;font-size:.92rem}.mot tr.tot td{font-weight:700;border-top:1.5px solid var(--rule)}.eqp td,.eqp th{padding:4px 6px 4px 0;text-align:left;vertical-align:middle}.eqp th{font-weight:600;font-size:.85rem;color:var(--mut)}.eqp input[type=number]{width:64px}.eqp small{display:block;color:var(--mut)}
 #tstList td{vertical-align:top;padding:6px 6px 6px 0}#tstList tr.bh td{font-weight:700;background:var(--paper);padding-top:10px}#tstList tr.done td{color:var(--mut)}#tstList input[type=number]{width:70px}#tstList small{color:var(--mut)}#tstList button{margin-top:4px;padding:4px 8px}
 #tubList small{color:var(--mut)}#tubList td{vertical-align:top}.ck2 label{display:flex;gap:6px;align-items:center;font-size:.85rem;white-space:nowrap;margin-bottom:4px}
 #tCompra{font-size:.9rem}#tCompra td,#tCompra th{padding:6px 4px 6px 0}#tCompra input{width:62px}#tCompra td{vertical-align:top}#tCompra tr.bh td{font-weight:700;background:var(--paper);padding-top:10px}#tCompra tr.done td{color:var(--mut)}#tCompra small{font-size:.76rem;color:var(--mut)}
@@ -175,8 +177,8 @@ select,input[type=date]{font:500 .95rem var(--f-head);padding:5px 6px;border:1.5
 </head>
 <body data-tab="mapa">
 <div class="novaver" id="novaVer" role="status" hidden><span id="novaVerTx"></span><button type="button" id="novaVerBt">Atualizar</button></div>
-<header class="appbar"><b>Quebra-vento Peirot <small class="ver" title="Versão do app">v41</small></b><span id="tabTit"></span><span id="sync" title="Sincronização entre aparelhos"><i></i><span id="syncTx">Conectando…</span></span></header>
-<nav class="appnav" aria-label="Telas do app"><a href="#mapa" data-tab="mapa"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="lb">Mapa</span></a><a href="#rega" data-tab="rega"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 7-6 11.5a6 6 0 0 0 12 0C18 10 12 3 12 3z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg></span><span class="lb">Rega</span></a><a href="#plano" data-tab="plano"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m8.5 13 2.5 2.5 4.5-5"/></svg></span><span class="lb">Plano</span></a><a href="#material" data-tab="material"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 7.5v9L12 21l9-4.5v-9"/><path d="M12 12v9"/></svg></span><span class="lb">Material</span></a><a href="#reservatorio" data-tab="reservatorio"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h4l3 9h6l3-9h4"/><path d="M7.5 12.5c1.2-.8 2.3-.8 3.5 0s2.3.8 3.5 0 2.3-.8 3 0"/><path d="M5 20h14"/></svg></span><span class="lb">Reservatório</span></a><a href="#mais" data-tab="mais"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg></span><span class="lb">Mais</span></a></nav>
+<header class="appbar"><b>Quebra-vento Peirot <small class="ver" title="Versão do app">v42</small></b><span id="tabTit"></span><span id="sync" title="Sincronização entre aparelhos"><i></i><span id="syncTx">Conectando…</span></span></header>
+<nav class="appnav" aria-label="Telas do app"><a href="#mapa" data-tab="mapa"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="lb">Mapa</span></a><a href="#rega" data-tab="rega"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 7-6 11.5a6 6 0 0 0 12 0C18 10 12 3 12 3z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg></span><span class="lb">Rega</span></a><a href="#plano" data-tab="plano"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m8.5 13 2.5 2.5 4.5-5"/></svg></span><span class="lb">Plano</span></a><a href="#material" data-tab="material"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 7.5v9L12 21l9-4.5v-9"/><path d="M12 12v9"/></svg></span><span class="lb">Material</span></a><a href="#reservatorio" data-tab="reservatorio"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h4l3 9h6l3-9h4"/><path d="M7.5 12.5c1.2-.8 2.3-.8 3.5 0s2.3.8 3.5 0 2.3-.8 3 0"/><path d="M5 20h14"/></svg></span><span class="lb"><span class="lbl">Reservatório</span><span class="lbs" aria-hidden="true">Reserv.</span></span></a><a href="#chuva" data-tab="chuva"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.6 4.4 0 0 1 0-9a5 4.5 0 0 1 11 2h1a3.5 3.5 0 0 1 0 7"/><path d="M11 13v2m0 3v2m4-5v2m0 3v2"/></svg></span><span class="lb">Chuva</span></a><a href="#mais" data-tab="mais"><span class="ico"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></svg></span><span class="lb">Mais</span></a></nav>
 <main>
 <section class="tab" id="tab-mapa" aria-label="Mapa">
   <div id="map"></div>
@@ -365,6 +367,32 @@ select,input[type=date]{font:500 .95rem var(--f-head);padding:5px 6px;border:1.5
   <p id="resWait">Abrindo o reservatório 3D…</p>
   <iframe id="resFrame" title="Reservatórios 1 e 2: modelo 3D e irrigação"></iframe>
 </section>
+
+<div class="tab wrap" id="tab-chuva">
+<section class="card" id="chvMsg" hidden></section>
+<div class="chips" id="chvDisp" hidden aria-label="Pluviômetro"></div>
+<div id="chvConteudo" style="display:contents" hidden>
+<section class="card">
+  <div class="plhead"><h2 style="margin:0" id="chvNome">Pluviômetro</h2><span id="chvPill"></span></div>
+  <div class="big" id="chvBig"></div>
+  <p class="note" id="chvInfo"></p>
+</section>
+<div class="grid">
+  <section class="card"><h2>Últimas 24 horas · mm por hora</h2><div id="chvG24"></div></section>
+  <section class="card"><h2>Últimos 30 dias · mm por dia</h2><div id="chvG30"></div></section>
+</div>
+<section class="card" id="chvMes">
+  <div class="plhead"><h2 style="margin:0">Chuva por dia</h2><div class="mapbar"><input type="month" id="chvMesSel" aria-label="Mês"><select id="chvIni" aria-label="Como contar o dia"><option value="0">Dia das 0h às 24h</option><option value="7">Dia das 7h às 7h</option></select><button type="button" id="chvXls" class="on">Exportar para Excel</button></div></div>
+  <div class="tbl"><table id="chvTab"></table></div>
+  <p class="note" id="chvMesMsg"></p>
+</section>
+<section class="card">
+  <h2>Aparelho</h2>
+  <div class="kv" id="chvKv"></div>
+  <p class="note">O pluviômetro manda a chuva sozinho pelo Wi-Fi, no máximo 1 minuto depois de cada basculada, e dá sinal de vida a cada 5 minutos. Sem internet, ele guarda tudo (até 10 dias) e manda quando a conexão voltar. Esta tela atualiza sozinha.</p>
+</section>
+</div>
+</div>
 
 <div class="tab wrap" id="tab-mais">
 <section class="card" id="sobre">
@@ -1627,9 +1655,150 @@ document.querySelectorAll('button[data-op]').forEach(b=>b.onclick=()=>{const n=+
   ST.op=n;if(ST.eds[n])ST.ed=JSON.parse(JSON.stringify(ST.eds[n]));else delete ST.ed;D=ST.ed?JSON.parse(JSON.stringify(ST.ed)):base();hist=[];
   ST.edT=Date.now();save();sync({op:n,ed:ST.ed?JSON.stringify(ST.ed):null,edT:ST.edT});map.closePopup();redraw()});
 renderOp();
+// ---------- tela Chuva: os pluviômetros (ESP32) mandam a chuva para o Firestore e a tela mostra sozinha, ao vivo
+// pluviometros/{id}             estado do aparelho: visto (hora do servidor), sinal, contato, última basculada...
+// pluviometros/{id}/dias/{data} chuva do dia hora a hora: horas[24] = basculadas, mm_por_basc
+// Só o pluviômetro grava (conta própria nas regras); o app só lê. Liga na primeira vez que a tela abre.
+const CHV={ini:false,user:null,st:{},dias:{},mesDocs:{},sel:null,unSt:null,unDias:null,selDias:null,erro:'',cache:false,primeiro:true,tm:null,mes:'',mesCarr:{},inicio:0,gSel:{}};
+try{CHV.sel=localStorage.getItem('peirot_pluv_sel')||null;CHV.inicio=+localStorage.getItem('peirot_pluv_ini')===7?7:0}catch(e){}
+const CHV_FUSO=3*3600e3;// a fazenda e o pluviômetro usam o horário da Bahia (UTC-3), seja qual for o fuso do celular
+const chvData=ms=>new Date(ms-CHV_FUSO).toISOString().slice(0,10);
+const chvHora=ms=>new Date(ms-CHV_FUSO).getUTCHours();
+const chvHM=ms=>new Date(ms-CHV_FUSO).toISOString().slice(11,16);
+const chvSoma=(d,n)=>new Date(Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))+n*864e5).toISOString().slice(0,10);
+const chvDM=d=>d.slice(8,10)+'/'+d.slice(5,7);
+const chvMs=v=>v&&typeof v.toMillis==='function'?v.toMillis():v&&v.seconds!=null?v.seconds*1e3:typeof v==='number'?v:null;
+const chvMm=v=>v==null?'—':(Math.round(v*10)/10).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const chvN=v=>(+v||0).toLocaleString('pt-BR');
+function chvQuando(ms){const d=chvData(ms),h=chvData(Date.now());return (d===h?'hoje':d===chvSoma(h,-1)?'ontem':chvDM(d))+' às '+chvHM(ms)}
+function chvHa(ms){const s=Math.max(0,(Date.now()-ms)/1e3);if(s<90)return 'agora há pouco';if(s<3600)return 'há '+Math.round(s/60)+' min';
+  if(s<86400){const h=Math.floor(s/3600),m=Math.round(s%3600/60);return 'há '+h+' h'+(m>=5&&h<6?' '+m+' min':'')}const d=Math.floor(s/86400);return 'há '+d+(d>1?' dias':' dia')}
+function chvDur(s){s=+s||0;const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+' d '+h+' h':h?h+' h '+m+' min':m?m+' min':Math.round(s)+' s'}
+const chvSinal=r=>r==null?'—':(r>=-60?'ótimo':r>=-70?'bom':r>=-80?'fraco':'muito fraco')+' ('+r+' dBm)';
+// basculadas da hora h do dia d (null = esse dia não tem dados)
+function chvDoc(id,d){return ((CHV.dias[id]||{})[d])||((CHV.mesDocs[id]||{})[d])||null}
+function chvH(id,d,h){const x=chvDoc(id,d);return x&&Array.isArray(x.horas)?(+x.horas[h]||0):null}
+function chvMpb(id,d){const x=chvDoc(id,d);return x&&+x.mm_por_basc>0?+x.mm_por_basc:(+((CHV.st[id]||{}).mm_por_basc)||0.2)}
+// "dia" d começando na hora ini (0 = 0h às 24h; 7 = 7h às 7h do dia seguinte)
+function chvDia(id,d,ini){let mm=0,b=0,max=0,tem=false;
+  for(let k=0;k<24;k++){const h=(ini+k)%24,dd=ini+k>=24?chvSoma(d,1):d,x=chvH(id,dd,h);if(x==null)continue;
+    tem=true;const v=x*chvMpb(id,dd);mm+=v;b+=x;if(v>max)max=v}
+  return {mm:tem?mm:null,b,max,tem}}
+const chvDiaAtual=ini=>{const a=Date.now();return chvHora(a)>=ini?chvData(a):chvData(a-864e5)};
+function chvSomaDias(id,ate,n,ini){let mm=0,tem=false;for(let k=0;k<n;k++){const r=chvDia(id,chvSoma(ate,-k),ini);if(r.tem){tem=true;mm+=r.mm}}return tem?mm:null}
+function chvOnline(s){const v=chvMs(s&&s.visto);return v!=null&&Date.now()-v<12*60e3}
+function chvMsg(tx){const e=document.getElementById('chvMsg');e.innerHTML=tx||'';e.hidden=!tx}
+function chvInicia(){
+  if(CHV.ini)return;
+  if(typeof firebase==='undefined'||!SY.auth||!SY.db){CHV.erro='sem-fb';chvRender();return}
+  CHV.ini=true;CHV.erro='';chvRender();
+  SY.auth.onAuthStateChanged(u=>{const uid=u?u.uid:null;if(uid===CHV.user&&CHV.unSt)return;CHV.user=uid;chvPara();
+    if(!u){CHV.erro='entrar';chvRender();return}
+    CHV.erro='';CHV.primeiro=true;
+    CHV.unSt=SY.db.collection('pluviometros').onSnapshot({includeMetadataChanges:true},snap=>{
+      const st={};snap.forEach(d=>{st[d.id]=d.data()});CHV.st=st;CHV.cache=!!(snap.metadata&&snap.metadata.fromCache);CHV.erro='';CHV.primeiro=false;
+      const ids=Object.keys(st);if(!CHV.sel||!st[CHV.sel])CHV.sel=ids.sort((a,b)=>String(st[a].nome||a).localeCompare(String(st[b].nome||b),'pt-BR',{numeric:true}))[0]||null;
+      chvAssinaDias();chvRender()},chvErro)})}
+function chvPara(){[CHV.unSt,CHV.unDias].forEach(f=>{if(f)try{f()}catch(e){}});CHV.unSt=CHV.unDias=null;CHV.selDias=null}
+// chuva dos últimos 40 dias do pluviômetro escolhido, ao vivo
+function chvAssinaDias(){const id=CHV.sel;if(!id||CHV.selDias===id)return;if(CHV.unDias)try{CHV.unDias()}catch(e){}
+  CHV.selDias=id;const d0=chvSoma(chvData(Date.now()),-40);
+  CHV.unDias=SY.db.collection('pluviometros').doc(id).collection('dias').where('data','>=',d0).onSnapshot(snap=>{
+    const m={};snap.forEach(d=>{const x=d.data();m[x.data||d.id]=x});CHV.dias[id]=m;chvRender()},chvErro)}
+function chvErro(e){CHV.erro=(e&&e.code)||'erro';CHV.primeiro=false;chvRender()}
+// mês antigo (fora dos 40 dias ao vivo): busca uma vez
+function chvCarregaMes(id,mes){const k=id+'|'+mes;if(CHV.mesCarr[k]||!SY.db)return;
+  const d0=mes+'-01',d1=chvSoma(chvSoma(d0,32).slice(0,7)+'-01',0);// d1 = dia 1 do mês seguinte (para o 7h às 7h do último dia)
+  if(d0>=chvSoma(chvData(Date.now()),-39))return;
+  CHV.mesCarr[k]='carregando';
+  SY.db.collection('pluviometros').doc(id).collection('dias').where('data','>=',d0).where('data','<=',d1).get().then(snap=>{
+    const m=CHV.mesDocs[id]=CHV.mesDocs[id]||{};snap.forEach(d=>{const x=d.data();m[x.data||d.id]=x});CHV.mesCarr[k]='ok';chvRender()},
+    e=>{CHV.mesCarr[k]='erro';CHV.mesErr=(e&&e.code)||String(e);chvRender()})}
+function chvTopo(v){if(!(v>0))return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),k=[1,2,4,5,10].find(k=>k*p>=v*1.05);return k*p}
+// gráfico de linha: pts = [{lb: rótulo do eixo, v: mm ou null (sem dados), tx: texto ao tocar}]
+function chvGraf(id,pts,cada,aria){
+  const W=340,H=180,ml=36,mr=10,mt=12,mb=24,iw=W-ml-mr,ih=H-mt-mb,n=pts.length,top=chvTopo(Math.max(0,...pts.map(p=>p.v||0)));
+  const x=i=>ml+(n>1?iw*i/(n-1):iw/2),y=v=>mt+ih*(1-v/top),tk=[0,top/2,top];
+  let h=`<svg viewBox="0 0 ${W} ${H}" class="cxg chvg" role="img" aria-label="${escH(aria)}">`;
+  h+=tk.map(v=>`<line x1="${ml}" x2="${W-mr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="g"/><text x="${ml-5}" y="${(y(v)+3.5).toFixed(1)}" text-anchor="end">${v.toLocaleString('pt-BR',{maximumFractionDigits:v<1?2:1})}</text>`).join('');
+  h+=pts.map((p,i)=>(i%cada===0&&n-1-i>=cada*.8)||i===n-1?`<text x="${x(i).toFixed(1)}" y="${H-7}" text-anchor="${i===n-1?'end':i===0?'start':'middle'}">${escH(p.lb)}</text>`:'').join('');
+  let seg=[],segs=[];pts.forEach((p,i)=>{if(p.v==null){if(seg.length)segs.push(seg);seg=[]}else seg.push(`${x(i).toFixed(1)},${y(p.v).toFixed(1)}`)});if(seg.length)segs.push(seg);
+  h+=segs.map(s=>s.length>1?`<polyline points="${s.join(' ')}" class="ln" style="stroke:var(--chv)"/>`:'').join('');
+  h+=pts.map((p,i)=>p.v==null?'':`<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="${p.v>0?3:2}" style="fill:var(--chv)"${CHV.gSel[id]===i?' class="sel"':''}/>`).join('');
+  const sel=CHV.gSel[id];if(sel!=null&&sel<n)h+=`<line x1="${x(sel).toFixed(1)}" x2="${x(sel).toFixed(1)}" y1="${mt}" y2="${mt+ih}" class="m"/>`;
+  const lw=n>1?iw/(n-1):iw;
+  h+=pts.map((p,i)=>`<rect x="${(x(i)-lw/2).toFixed(1)}" y="${mt}" width="${lw.toFixed(1)}" height="${ih}" class="hv" data-g="${id}" data-i="${i}"><title>${escH(p.tx)}</title></rect>`).join('')+'</svg>';
+  const s=CHV.gSel[id];return h+`<p class="note chvtoq" id="${id}Tx">${s!=null&&pts[s]?escH(pts[s].tx):'Toque no gráfico para ver o valor de cada ponto.'}</p>`}
+function chvRender(){const raiz=document.getElementById('tab-chuva');if(!raiz)return;
+  const conteudo=document.getElementById('chvConteudo'),ids=Object.keys(CHV.st);
+  if(CHV.erro==='sem-fb')chvMsg('Sem conexão com o Firebase agora. A chuva aparece aqui quando o app abrir com internet.');
+  else if(CHV.erro==='entrar')chvMsg('Entrando no Firebase… Se demorar, entre com a sua conta em <a href="#conta">Mais → Sincronização</a>.');
+  else if(CHV.erro==='permission-denied')chvMsg('<b>O Firebase ainda não libera a leitura dos pluviômetros.</b> No Console do Firebase, em Firestore Database → Regras, cole o bloco <b>pluviometros</b> que está no guia do pluviômetro e toque em Publicar. Depois disso a chuva aparece aqui sozinha.');
+  else if(CHV.erro)chvMsg('Não deu para ler os pluviômetros agora ('+escH(CHV.erro)+'). Tente de novo com internet.');
+  else if(!CHV.ini||CHV.primeiro)chvMsg('Buscando os pluviômetros…');
+  else if(!ids.length)chvMsg('<b>Nenhum pluviômetro mandou dados ainda.</b> Quando o ESP32 ligar no Wi-Fi e entrar no Firebase, ele aparece aqui sozinho, sem precisar atualizar a página.');
+  else chvMsg(CHV.cache?'Sem internet agora: mostrando a última chuva guardada neste aparelho. Atualiza sozinho quando o sinal voltar.':'');
+  const id=CHV.sel,s=CHV.st[id];conteudo.hidden=!s;if(!s)return;
+  // escolha do pluviômetro (só aparece com mais de um)
+  const dv=document.getElementById('chvDisp');dv.hidden=ids.length<2;
+  dv.innerHTML=ids.sort((a,b)=>String(CHV.st[a].nome||a).localeCompare(String(CHV.st[b].nome||b),'pt-BR',{numeric:true})).map(k=>`<button type="button" data-pluv="${escH(k)}"${k===id?' class="on"':''}>${escH(CHV.st[k].nome||k)}</button>`).join('');
+  const on=chvOnline(s),visto=chvMs(s.visto),ult=chvMs(s.ultima_basc),aberto=s.contato==='aberto'&&(+s.aberto_s||0)>=10,ini=CHV.inicio;
+  const chove=on&&ult!=null&&Date.now()-ult<15*60e3;
+  document.getElementById('chvNome').textContent=s.nome||id;
+  document.getElementById('chvPill').innerHTML=(aberto?'<span class="pill bad">Contato aberto</span>':on?'<span class="pill ok">Ao vivo</span>':'<span class="pill bad">Sem sinal</span>')+(chove?' <span class="pill chvp">Chovendo agora</span>':'');
+  const hoje=chvDiaAtual(ini),mes=hoje.slice(0,7),rH=chvDia(id,hoje,ini);let mmMes=0,temMes=false;
+  for(let d=mes+'-01';d<=hoje;d=chvSoma(d,1)){const r=chvDia(id,d,ini);if(r.tem){temMes=true;mmMes+=r.mm}}
+  const mpb=+s.mm_por_basc||0.2,u60=on&&s.ult60_basc!=null?(+s.ult60_basc)*mpb:null;
+  document.getElementById('chvBig').innerHTML=[[chvMm(rH.mm),'mm hoje'+(ini?' (desde 7h)':'')],[chvMm(u60),'mm última hora'],[chvMm(chvSomaDias(id,hoje,7,ini)),'mm 7 dias'],[chvMm(chvSomaDias(id,hoje,30,ini)),'mm 30 dias'],[chvMm(temMes?mmMes:null),'mm no mês']]
+    .map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const av=[];
+  if(aberto)av.push(`<b>O contato do pluviômetro está aberto há ${chvDur(s.aberto_s)}.</b> Parado, ele fica fechado: confira se a báscula não travou no meio, se o cabo não soltou e se o fio não partiu. Enquanto estiver aberto não conta chuva.`);
+  if(!on)av.push(`<b>O pluviômetro não dá sinal ${visto?chvHa(visto):'desde que foi ligado'}.</b> Confira a energia e o Wi-Fi onde ele está. A chuva que cair sem internet fica guardada nele (até 10 dias) e aparece aqui quando voltar.`);
+  if(on&&(+s.sem_hora||0)>0)av.push(`${chvN(s.sem_hora)} basculada(s) esperando a hora certa (o aparelho religou agora): aparecem no dia certo em instantes.`);
+  document.getElementById('chvInfo').innerHTML=(av.length?'<span class="chvav">'+av.join('<br>')+'</span><br>':'')+
+    `Última basculada: <b>${ult!=null?chvQuando(ult):'nenhuma ainda'}</b> · atualizado ${visto?chvHa(visto):'—'} · Wi-Fi ${chvSinal(s.rssi)}`;
+  // gráfico das últimas 24 horas (hora a hora)
+  const agora=Date.now(),p24=[];for(let k=23;k>=0;k--){const t=agora-k*3600e3,d=chvData(t),hh=chvHora(t),b=chvH(id,d,hh),v=b==null?null:b*chvMpb(id,d);
+    p24.push({lb:k===0?'agora':hh+'h',v,tx:`${chvDM(d)} das ${hh}h às ${hh+1}h: ${v==null?'sem dados':chvMm(v)+' mm'}`})}
+  document.getElementById('chvG24').innerHTML=chvGraf('chvG24',p24,4,'Chuva hora a hora nas últimas 24 horas');
+  const p30=[];for(let k=29;k>=0;k--){const d=chvSoma(hoje,-k),r=chvDia(id,d,ini);p30.push({lb:chvDM(d),v:r.mm,tx:`${chvDM(d)}${ini?' (7h às 7h)':''}: ${r.tem?chvMm(r.mm)+' mm · '+chvN(r.b)+' basculadas':'sem dados'}`})}
+  document.getElementById('chvG30').innerHTML=chvGraf('chvG30',p30,6,'Chuva por dia nos últimos 30 dias');
+  // tabela do mês
+  const ms=document.getElementById('chvMesSel');if(!CHV.mes)CHV.mes=mes;if(ms.value!==CHV.mes)ms.value=CHV.mes;ms.max=mes;
+  document.getElementById('chvIni').value=String(ini);
+  chvCarregaMes(id,CHV.mes);const ck=CHV.mesCarr[id+'|'+CHV.mes];
+  const linhas=chvLinhasMes(id,CHV.mes,ini);let tmm=0,tb=0,tmax=0,tem=false;
+  const corpo=linhas.map(r=>{if(r.tem){tem=true;tmm+=r.mm;tb+=r.b;if(r.max>tmax)tmax=r.max}
+    return `<tr${r.mm>0?' class="chvchoveu"':''}><td>${chvDM(r.d)}</td><td class="n">${r.tem?chvMm(r.mm):'<small>sem dados</small>'}</td><td class="n">${r.tem?chvN(r.b):''}</td><td class="n">${r.tem&&r.max>0?chvMm(r.max):''}</td></tr>`}).join('');
+  document.getElementById('chvTab').innerHTML=`<tr><th>Dia${ini?' (7h às 7h)':''}</th><th class="r">Chuva (mm)</th><th class="r">Basculadas</th><th class="r">Maior hora (mm)</th></tr>`+corpo+
+    `<tr class="tot"><td>Total</td><td class="n">${tem?chvMm(tmm):'—'}</td><td class="n">${tem?chvN(tb):''}</td><td class="n">${tem&&tmax>0?chvMm(tmax):''}</td></tr>`;
+  document.getElementById('chvMesMsg').textContent=ck==='carregando'?'Buscando esse mês…':ck==='erro'?'Não deu para buscar esse mês ('+CHV.mesErr+'). Escolha o mês de novo com internet.':(!linhas.length?'Esse mês ainda não começou.':'');
+  // aparelho
+  const kv=[['Código',id],['Resolução',String(mpb).replace('.',',')+' mm por basculada'],['Firmware',s.fw||'—'],['Ligado há',s.uptime_s!=null?chvDur(s.uptime_s):'—'],
+    ['Reinícios',s.reinicios!=null?chvN(s.reinicios):'—'],['Motivo do último',s.reset||'—'],['Wi-Fi',chvSinal(s.rssi)],['Endereço na rede',s.ip||'—'],
+    ['Basculadas desde a instalação',s.total_basc!=null?chvN(s.total_basc):'—'],['Ruídos ignorados',chvN(s.ruidos)],['Aberto demais (não contou)',chvN(s.falhas)],
+    ['Última basculada',s.diag_bordas?`${s.diag_bordas} mudanças, aberto ${chvMm(s.diag_aberto_ms)} ms`:'—']];
+  document.getElementById('chvKv').innerHTML=kv.map(([k,v])=>`<span>${escH(k)}</span><span>${escH(String(v))}</span>`).join('')}
+function chvLinhasMes(id,mes,ini){const hoje=chvDiaAtual(ini),out=[];for(let d=mes+'-01';d.slice(0,7)===mes&&d<=hoje;d=chvSoma(d,1))out.push({d,...chvDia(id,d,ini)});return out}
+function chvExcel(){const id=CHV.sel,s=CHV.st[id];if(!id||!s)return;if(typeof XLSX==='undefined'){alert('A planilha precisa de internet na primeira vez. Tente de novo com sinal.');return}
+  const ini=CHV.inicio,mes=CHV.mes,L=chvLinhasMes(id,mes,ini),nm=s.nome||id;
+  const a=[['Pluviômetro',nm],['Mês',mes.slice(5,7)+'/'+mes.slice(0,4)],['Dia da chuva',ini?'das 7h às 7h do dia seguinte':'das 0h às 24h'],[],['Dia','Chuva (mm)','Basculadas','Hora mais forte (mm)']];
+  let t=0,tb=0;L.forEach(r=>{a.push([r.d.slice(8,10)+'/'+r.d.slice(5,7)+'/'+r.d.slice(0,4),r.tem?Math.round(r.mm*10)/10:'sem dados',r.tem?r.b:'',r.tem?Math.round(r.max*10)/10:'']);if(r.tem){t+=r.mm;tb+=r.b}});
+  a.push(['Total',Math.round(t*10)/10,tb,'']);
+  const hs=[['Dia',...[...Array(24).keys()].map(h=>h+'h')]];L.forEach(r=>{const lin=[r.d.slice(8,10)+'/'+r.d.slice(5,7)];for(let k=0;k<24;k++){const h=(ini+k)%24,dd=ini+k>=24?chvSoma(r.d,1):r.d,x=chvH(id,dd,h);lin.push(x==null?'':Math.round(x*chvMpb(id,dd)*10)/10)}hs.push(lin)});
+  if(ini)hs[0]=['Dia',...[...Array(24).keys()].map(k=>(ini+k)%24+'h')];
+  const wb=XLSX.utils.book_new(),w1=XLSX.utils.aoa_to_sheet(a),w2=XLSX.utils.aoa_to_sheet(hs);w1['!cols']=[{wch:14},{wch:12},{wch:12},{wch:20}];
+  XLSX.utils.book_append_sheet(wb,w1,'Chuva por dia');XLSX.utils.book_append_sheet(wb,w2,'Hora a hora (mm)');
+  XLSX.writeFile(wb,`chuva_${String(nm).normalize('NFD').replace(/[^\w-]+/g,'_')}_${mes}.xlsx`)}
+function telaChuva(vis){clearInterval(CHV.tm);CHV.tm=null;if(!vis)return;chvInicia();chvRender();CHV.tm=setInterval(()=>{if(document.visibilityState==='visible')chvRender()},30e3)}
+document.getElementById('chvDisp').addEventListener('click',e=>{const b=e.target.closest('button[data-pluv]');if(!b)return;CHV.sel=b.dataset.pluv;CHV.gSel={};try{localStorage.setItem('peirot_pluv_sel',CHV.sel)}catch(x){}chvAssinaDias();chvRender()});
+document.getElementById('tab-chuva').addEventListener('click',e=>{const r=e.target.closest('rect[data-g]');if(!r)return;CHV.gSel[r.dataset.g]=+r.dataset.i;chvRender()});
+document.getElementById('chvMesSel').addEventListener('change',e=>{if(/^\d{4}-\d{2}$/.test(e.target.value)){CHV.mes=e.target.value;Object.keys(CHV.mesCarr).forEach(k=>{if(CHV.mesCarr[k]==='erro')delete CHV.mesCarr[k]});chvRender()}});
+document.getElementById('chvIni').addEventListener('change',e=>{CHV.inicio=e.target.value==='7'?7:0;CHV.gSel={};try{localStorage.setItem('peirot_pluv_ini',String(CHV.inicio))}catch(x){}chvRender()});
+document.getElementById('chvXls').onclick=chvExcel;
 // ---------- telas (barra de ícones) e rotas: #mapa, #rega, #plano, #arranque, ...
-const ROTA={custo:['plano','custo'],mapa:['mapa'],rega:['rega'],turnos:['rega'],plano:['plano','plano'],arranque:['plano','arranque'],compras:['plano','compras'],tubos:['plano','tubos'],conexoes:['plano','tubos'],mangueiras:['plano','mangueiras'],testes:['plano','testes'],material:['material'],planilha:['material'],estoque:['material'],reservatorio:['reservatorio'],reservatorios:['reservatorio'],mais:['mais'],conta:['mais'],sobre:['mais'],detalhe:['mais'],montar:['mais']};
-const TIT={mapa:'Mapa',rega:'Rega · turnos e opções',plano:'Plano de execução',material:'Material e planilha',reservatorio:'Reservatório 3D · irrigação',mais:'Mais'};
+const ROTA={custo:['plano','custo'],mapa:['mapa'],rega:['rega'],turnos:['rega'],plano:['plano','plano'],arranque:['plano','arranque'],compras:['plano','compras'],tubos:['plano','tubos'],conexoes:['plano','tubos'],mangueiras:['plano','mangueiras'],testes:['plano','testes'],material:['material'],planilha:['material'],estoque:['material'],reservatorio:['reservatorio'],reservatorios:['reservatorio'],chuva:['chuva'],pluviometria:['chuva'],pluviometro:['chuva'],mais:['mais'],conta:['mais'],sobre:['mais'],detalhe:['mais'],montar:['mais']};
+const TIT={mapa:'Mapa',rega:'Rega · turnos e opções',plano:'Plano de execução',material:'Material e planilha',reservatorio:'Reservatório 3D · irrigação',chuva:'Pluviometria · chuva ao vivo',mais:'Mais'};
 const SCR={};let rotaAt=null;
 function abrir(h,inicio){h=String(h||'').replace('#','');if(!ROTA[h])h='mapa';const [t,sb]=ROTA[h],chave=t+(sb||'');
   if(rotaAt)SCR[rotaAt]=window.scrollY;
@@ -1642,6 +1811,7 @@ function abrir(h,inicio){h=String(h||'').replace('#','');if(!ROTA[h])h='mapa';co
   try{localStorage.setItem('peirot_tab',h)}catch(e){}
   if(t==='mapa')map.invalidateSize();
   telaReservatorio(t==='reservatorio');
+  telaChuva(t==='chuva');
   rotaAt=chave;
   const alvo=document.getElementById(h),raiz=h===t||(t==='plano'&&h===sb)||h==='turnos';
   if(!inicio&&alvo&&!raiz&&t!=='mapa')setTimeout(()=>alvo.scrollIntoView({block:'start'}),0);else if(t!=='mapa')window.scrollTo(0,SCR[chave]||0)}
@@ -1677,6 +1847,7 @@ window.addEventListener('hashchange',()=>abrir(location.hash));
 window.addEventListener('resize',()=>{if(document.body.dataset.tab==='mapa')map.invalidateSize()});
 abrir(location.hash||(()=>{try{return localStorage.getItem('peirot_tab')||''}catch(e){return ''}})()||'mapa',true);
 iniciarSync();
+if(document.body.dataset.tab==='chuva')telaChuva(true);// a tela Chuva abriu antes do Firebase: liga agora
 // o app abriu sem erro (o aviso de erro ao abrir, no começo da página, só vale até aqui)
 window.APP_OK=true;
 </script>
